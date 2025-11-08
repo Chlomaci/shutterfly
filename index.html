@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shutterfly</title>
+    <link rel="stylesheet" href="index.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Istok+Web&display=swap" rel="stylesheet">
+</head>
+<body>
+<header class="header">
+    <button class="burger" aria-label="Toggle menu">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+    <div class="nav-adaptive">
+        <div class="nav-adaptive-content">
+            <a href="news.html">News</a>
+            <a href="#">Equipment</a>
+            <a href="#">Reviews</a>
+            <a href="services.html">Services</a>
+        </div>
+        <div class="circle-third"></div>
+    </div>
+
+    <nav class="nav">
+        <a href="index.html">Company</a>
+        <a href="portfolio.html">Portfolio</a>
+        <a href="news.html">News</a>
+        <a href="#">Equipment</a>
+        <a href="#">Reviews</a>
+        <a href="services.html">Services</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <picture>
+        <!-- Если ширина окна ≤ 440px, подставляется другое изображение -->
+        <source srcset="img/main_adapt.png" media="(max-width: 440px)">
+        <!-- Основное изображение по умолчанию -->
+        <img src="img/main_img.png" alt="Shutterfly">
+    </picture>
+</section>
+
+<section class="intro">
+    <p class="intro-text">
+        You will find a creative atmosphere in our cozy studio,<br />
+        where every detail is designed for your comfort and the<br />
+        creation of perfect shots
+    </p>
+
+    <div class="services">
+        <div class="service">
+            <img src="img/studio.jpg" alt="self service" />
+            <p>self-service</p>
+        </div>
+        <div class="service">
+            <img src="img/man_and_woman.png" alt="photographers" />
+            <p>photographers</p>
+        </div>
+        <div class="service">
+            <img src="img/woman.jpg" alt="editing" />
+            <p>editing</p>
+        </div>
+    </div>
+
+    <button class="btn">sign up</button>
+</section>
+
+<section class="philosophy">
+    <h2>Your image is our philosophy</h2>
+    <p>
+        Our photo studio is a creative hub where visual narratives are born. We
+        don't capture reality; we create it by transforming ideas and images into
+        powerful and concise statements.
+    </p>
+    <p>
+        We work with clients who seek not a standard set of images but a unique
+        visual product. Whether it's a bold fashion project, a portfolio full of
+        character, or a creative advertising campaign, we find the perfect form
+        for your content.
+    </p>
+</section>
+
+<section class="features">
+    <h2>What is our special feature?</h2>
+    <div class="feature-list">
+        <div class="feature">
+            <img src="img/lamp.svg" alt="lamp" />
+            <p>Professional light</p>
+        </div>
+        <div class="feature">
+            <img src="img/card.svg" alt="card" />
+            <p>Flexible terms</p>
+        </div>
+        <div class="feature">
+            <img src="img/micro.svg" alt="micro" />
+            <p>IT equipment</p>
+        </div>
+    </div>
+</section>
+
+
+<footer class="footer">
+    <div class="footer-links">
+        <div class="item1">
+            <a href="index.html">Company</a>
+            <a href="portfolio.html">Portfolio</a>
+        </div>
+        <div class="item2">
+            <a href="news.html">News</a>
+            <a href="">Equipment</a>
+        </div>
+        <div class="item3">
+            <a href="">Reviews</a>
+            <a href="services.html">Services</a>
+        </div>
+        <div class="item4"></div>
+        <div class="item5">
+            <p>85(73)640-16-52</p>
+            <p>85(081)398-44-48</p>
+        </div>
+        <div class="item6">
+            <p>© 2001–2025 ООО «Futurely»</p>
+        </div>
+        <div class="item7"></div>
+
+        <div class="footer-address">
+            <p>10/1, улица Эль Мизан, Эс Сафух<br> Секонд, Джумейра, эмират Дубай</p>
+        </div>
+        <div id="map"></div>
+
+    </div>
+</footer>
+
+<script src="https://api-maps.yandex.ru/2.1/?apikey=ваш_ключ_API&lang=ru_RU" type="text/javascript"></script>
+<script>
+    const burger = document.querySelector('.burger');
+    const nav = document.querySelector('.nav-adaptive');
+
+    burger.addEventListener('click', () => {
+        nav.classList.add('open');
+        burger.classList.add('hide');
+    });
+
+    document.addEventListener('click', (e) => {
+        if (
+            nav.classList.contains('open') &&
+            !nav.contains(e.target) &&
+            !burger.contains(e.target)
+        ) {
+            nav.classList.remove('open');
+            burger.classList.remove('hide');
+        }
+    });
+
+
+    // Инициализация карты после загрузки API
+    ymaps.ready(init);
+
+    function init() {
+        // Создание карты
+        var myMap = new ymaps.Map("map", {
+            center: [25.107576, 55.170779], // Координаты Дубая
+            zoom: 16
+        });
+
+        // Добавление меток
+        var officeMarker = new ymaps.Placemark([25.107576, 55.170779], {
+            hintContent: 'Основной офис',
+            balloonContent: '10/1, улица Эль Мизан, Эс Сафух'
+        });
+
+        // Добавление меток на карту
+        myMap.geoObjects.add(officeMarker);
+    }
+</script>
+</body>
+</html>
+

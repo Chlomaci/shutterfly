@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shutterfly</title>
+    <link rel="stylesheet" href="index.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Istok+Web&display=swap" rel="stylesheet">
+</head>
+<body class="body-services">
+<header>
+    <nav class="nav">
+        <a href="index.html">Company</a>
+        <a href="portfolio.html">Portfolio</a>
+        <a href="news.html">News</a>
+        <a href="#">Equipment</a>
+        <a href="#">Reviews</a>
+        <a href="services.html">Services</a>
+    </nav>
+</header>
+
+<div class="modal-overlay">
+    <div class="modal-window">
+        <form class="modal-form">
+            <input type="text" placeholder="Name">
+            <input type="email" placeholder="Email">
+            <input type="text" placeholder="Recording date">
+            <input type="text" placeholder="Recording date">
+        </form>
+    </div>
+</div>
+
+<section class="uslugi">
+    <div class="service-section green" >
+        <div class="service-content" id="service-one">
+            <div class="service-text">
+                <div class="text"></div>
+                <button href="#" class="btn">To book</button>
+            </div>
+            <img src="img/services/img1.png" alt="studio">
+        </div>
+    </div>
+    <div class="service-section blue" >
+        <div class="service-content" id="service-two">
+            <img src="img/services/img2.png" alt="tree">
+            <div class="service-text">
+                <div class="text"></div>
+                <button href="#" class="btn">To book</button>
+            </div>
+        </div>
+    </div>
+    <div class="service-section green" >
+        <div class="service-content" id="service-three">
+            <div class="service-text">
+                <div class="text"></div>
+                <button href="#" class="btn">To book</button>
+            </div>
+            <img src="img/services/img3.png" alt="chair with flowers">
+        </div>
+    </div>
+
+    <div class="service-section blue" >
+        <div class="service-content" id="service-four">
+            <img src="img/services/img4.png" alt="swing set">
+            <div class="service-text">
+                <div class="text"></div>
+                <button href="#" class="btn">To book</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="service-section green" id="last-service" >
+        <div class="service-content" id="service-five">
+            <div class="service-text">
+                <div class="text"></div>
+                <button href="#" class="btn">To book</button>
+            </div>
+            <img src="img/services/img5.png" alt="chair">
+        </div>
+    </div>
+</section>
+
+
+
+<footer class="footer">
+    <div class="footer-links">
+        <div class="item1">
+            <a href="index.html">Company</a>
+            <a href="portfolio.html">Portfolio</a>
+        </div>
+        <div class="item2">
+            <a href="news.html">News</a>
+            <a href="">Equipment</a>
+        </div>
+        <div class="item3">
+            <a href="">Reviews</a>
+            <a href="services.html">Services</a>
+        </div>
+        <div class="item4"></div>
+        <div class="item5">
+            <div>85(73)640-16-52</div>
+            <div>85(081)398-44-48</div>
+        </div>
+        <div class="item6">© 2001–2025 ООО «Futurely»</div>
+        <div class="item7"></div>
+
+        <div class="footer-address">
+            <p>10/1, улица Эль Мизан, Эс Сафух</p>
+            <p>Секонд, Джумейра, эмират Дубай</p>
+        </div>
+        <div id="map"></div>
+
+    </div>
+</footer>
+
+<script src="https://api-maps.yandex.ru/2.1/?apikey=ваш_ключ_API&lang=ru_RU" type="text/javascript"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const buttons = document.querySelectorAll('.btn'); // ✅ все кнопки
+        const overlay = document.querySelector('.modal-overlay');
+        const modal = document.querySelector('.modal-window');
+
+        // Открытие при клике на любую .btn
+        buttons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                overlay.classList.add('show');
+            });
+        });
+
+        // Закрытие при клике вне окна
+        overlay.addEventListener('click', (e) => {
+            if (!modal.contains(e.target)) {
+                overlay.classList.remove('show');
+            }
+        });
+    });
+
+
+    // Инициализация карты после загрузки API
+    ymaps.ready(init);
+
+    function init() {
+        // Создание карты
+        var myMap = new ymaps.Map("map", {
+            center: [25.107576, 55.170779], // Координаты Дубая
+            zoom: 16
+        });
+
+        // Добавление меток
+        var officeMarker = new ymaps.Placemark([25.107576, 55.170779], {
+            hintContent: 'Основной офис',
+            balloonContent: '10/1, улица Эль Мизан, Эс Сафух'
+        });
+
+        // Добавление меток на карту
+        myMap.geoObjects.add(officeMarker);
+    }
+</script>
+</body>
+</html>
+

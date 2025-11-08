@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shutterfly</title>
+    <link rel="stylesheet" href="index.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Istok+Web&display=swap" rel="stylesheet">
+</head>
+<body>
+<header class="header">
+    <nav class="nav">
+        <a href="index.html">Company</a>
+        <a href="portfolio.html">Portfolio</a>
+        <a href="news.html">News</a>
+        <a href="#">Equipment</a>
+        <a href="#">Reviews</a>
+        <a href="services.html">Services</a>
+    </nav>
+</header>
+
+<main class="news-section">
+ <!--   <svg class="news-ribbon" viewBox="0 0 800 3000" preserveAspectRatio="none">
+        <path d="M400 0
+             C 500 150, 200 300, 400 500
+             S 600 900, 300 1200
+             S 200 1600, 500 1800
+             S 600 2200, 300 2500
+             S 400 2800, 400 3000"
+              fill="none" stroke="#1d1d1b" stroke-width="3"/>
+    </svg>-->
+
+    <div class="news-block left" id="one">
+        <h2>New light, new possibilities!</h2>
+        <p>
+            We have carried out a great upgrade-cleaning and updated our arsenal! Now a new set of Godox impulse light is
+            available in the studio, which allows you to achieve an even softer and more plastic drawing.
+            Perfect for portrait and beauty photography.
+        </p>
+<!--        <img src="img/camera.svg" alt="Camera icon">-->
+        <div class="vector" id="camera_with_vector">
+            <img src='img/news/camera_with_vector.svg'  alt="camera with vector">
+        </div>
+    </div>
+    <div></div>
+
+    <div></div>
+    <div class="news-block right" id="two">
+        <div class="vector" id="video_with_vector">
+            <img src='img/news/video_with_vector.svg' alt="video with vector">
+        </div>
+        <h2>How to catch the morning in the frame?</h2>
+        <p>
+            Hi, this is Anna! Share a life hack that I love: the best "morning" shots are taken... in the afternoon! The secret is in the soft side light from our large window after 3 p.m. It creates that delicate, sleepy atmosphere without any fuss. I'm ready to share my professional secrets at my new workshop this Saturday!
+        </p>
+        <!--<img src="img/news/video_camera.svg" alt="Tripod icon">-->
+    </div>
+
+
+    <div class="news-block left" id="three">
+        <h2>My first experience in a professional studio was unforgettable!</h2>
+        <p>
+            I've always dreamed of high-quality portfolio photos, and finally I've gathered the courage! I want to express my gratitude to photographer Maria for her incredible patience and ability to create a relaxed atmosphere. At first, I was very nervous, but her calm and clear instructions helped me to open up. The studio is a dream, especially the makeup room!
+        </p>
+        <div class="vector" id="vector_1">
+            <img src='img/news/Vector%203.svg' alt="vector">
+        </div>
+    </div>
+    <div></div>
+
+    <div></div>
+    <div class="news-block right" id="four">
+        <h2>We have a new addition to our wardrobe!</h2>
+        <p>
+            Our costume collection has been expanded with vintage dresses and stylish men's suits. Now you have even more options to create the perfect look without any hassle. All the items are in perfect condition and are waiting for their heroes!
+        </p>
+    </div>
+
+
+    <div class="news-block left" id="five">
+        <h2>Our work in a new glossy magazine!</h2>
+        <p>
+            This is Maria! I am incredibly happy to share the news that our fashion shoot with the talented model Alina has been published in the new issue of La Mode magazine! This is a great honor and recognition of our team's hard work. The use of studio lighting and complex imagery has been incredibly effective. I am proud of our results!
+        </p>
+        <div class="vector" id="vector_2">
+            <img src='img/news/Vector%204.svg' alt="vector">
+        </div>
+    </div>
+    <div></div>
+
+    <div class="news-camera">
+        <img src="img/news/instant_camera.svg" alt="Camera icon">
+    </div>
+    <div class="news-block right" id="six">
+        <h2>How to pass castings: a look from behind the camera</h2>
+        <p>
+            Hello everyone! My name is Victoria, and I'm a model. I want to share an unobvious observation after dozens of castings: my most successful applications always contained photos taken against a neutral background. Just like we did here. Photographer Anna helped me create a portfolio that doesn't distract with a bright background and allows the client to focus on my features. It really works!
+        </p>
+    </div>
+</main>
+
+
+
+<footer class="footer">
+    <div class="footer-links">
+        <div class="item1">
+            <a href="index.html">Company</a>
+            <a href="portfolio.html">Portfolio</a>
+        </div>
+        <div class="item2">
+            <a href="news.html">News</a>
+            <a href="">Equipment</a>
+        </div>
+        <div class="item3">
+            <a href="">Reviews</a>
+            <a href="services.html">Services</a>
+        </div>
+        <div class="item4"></div>
+        <div class="item5">
+            <div>85(73)640-16-52</div>
+            <div>85(081)398-44-48</div>
+        </div>
+        <div class="item6">© 2001–2025 ООО «Futurely»</div>
+        <div class="item7"></div>
+
+        <div class="footer-address">
+            <p>10/1, улица Эль Мизан, Эс Сафух</p>
+            <p>Секонд, Джумейра, эмират Дубай</p>
+        </div>
+        <div id="map"></div>
+
+    </div>
+</footer>
+
+<script src="https://api-maps.yandex.ru/2.1/?apikey=ваш_ключ_API&lang=ru_RU" type="text/javascript"></script>
+<script>
+    // Инициализация карты после загрузки API
+    ymaps.ready(init);
+
+    function init() {
+        // Создание карты
+        var myMap = new ymaps.Map("map", {
+            center: [25.107576, 55.170779], // Координаты Дубая
+            zoom: 16
+        });
+
+        // Добавление меток
+        var officeMarker = new ymaps.Placemark([25.107576, 55.170779], {
+            hintContent: 'Основной офис',
+            balloonContent: '10/1, улица Эль Мизан, Эс Сафух'
+        });
+
+        // Добавление меток на карту
+        myMap.geoObjects.add(officeMarker);
+    }
+</script>
+</body>
+</html>
+

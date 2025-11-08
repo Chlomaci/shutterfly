@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portfolio</title>
+    <link rel="stylesheet" href="index.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Istok+Web&display=swap" rel="stylesheet">
+</head>
+<body class="portfolio__body">
+<header class="header">
+    <nav class="nav">
+        <a href="index.html">Company</a>
+        <a href="portfolio.html">Portfolio</a>
+        <a href="news.html">News</a>
+        <a href="#">Equipment</a>
+        <a href="#">Reviews</a>
+        <a href="services.html">Services</a>
+    </nav>
+</header>
+
+<main>
+    <section class="portfolio container">
+        <h1>Our photographers' portfolios</h1>
+        <div class="portfolio__grid">
+            <img src="img/portfolio/portfolio_woman1.png" alt="woman 1" />
+            <img src="img/portfolio/portfolio_woman2.png" alt="woman 2" />
+            <img src="img/portfolio/portfolio_woman3.png" alt="woman 3" />
+            <img src="img/portfolio/portfolio_woman4.png" alt="woman 4" />
+            <img src="img/camera.svg" class="icon-center" alt="camera" />
+            <img src="img/portfolio/portfolio_woman5.png" alt="woman 5" />
+            <img src="img/portfolio/portfolio_woman6.png" alt="woman 6" />
+            <img src="img/portfolio/portfolio_woman7.png" alt="woman 7" />
+            <img src="img/portfolio/portfolio_woman8.png" alt="woman 8" />
+        </div>
+    </section>
+
+    <section class="portfolio__features container">
+        <h2>Features of our photographers</h2>
+        <div class="portfolio__features__grid">
+            <img src="img/portfolio/experience.png" alt="experience" />
+            <div class="feature">
+                <h3>Attention to detail</h3>
+                <p >We keep an eye on everything, from the perfectly styled hair and folds of your clothes to the subtlest of glances. Not a single detail goes unnoticed.</p>
+            </div>
+            <img src="img/portfolio/processing.png" alt="processing" />
+            <div class="feature">
+                <h3>Experience and technical skill</h3>
+                <p>Our photographers are masters of the camera and studio light. They know how to capture the perfect shot in any situation and guarantee impeccable technical quality.</p>
+            </div>
+            <img src="img/portfolio/attention.png" alt="attention" />
+            <div class="feature">
+                <h3>Processing speed and quality</h3>
+                <p>We don't make you wait for months. You receive your photos on time, with professional retouching that enhances your features while maintaining their natural appearance.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="photographers container">
+        <h2>Our photographers</h2>
+        <div class="photographers__grid">
+            <div class="photographer">
+                <img src="img/portfolio/anna.png" alt="Anna" />
+                <div class="text">
+                    Anna is our expert on genuine emotions. She's been a photography enthusiast since she got her first film camera at the age of 15. She graduated from the Department of Art History, which taught her to see beyond mere images and appreciate composition, light, and depth in photography.
+                </div>
+            </div>
+            <div class="photographer">
+                <img src="img/portfolio/maria.png" alt="Maria" />
+                <div class="text">
+                    Maria has been drawn to painting and graphics since childhood, and it is this artistic background that she brings to her photography. She has been professionally involved in photography for over 7 years, having worked her way up from assistant to a sought-after fashion photographer.
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="footer">
+    <div class="footer-links">
+        <div class="item1">
+            <a href="index.html">Company</a>
+            <a href="portfolio.html">Portfolio</a>
+        </div>
+        <div class="item2">
+            <a href="news.html">News</a>
+            <a href="">Equipment</a>
+        </div>
+        <div class="item3">
+            <a href="">Reviews</a>
+            <a href="services.html">Services</a>
+        </div>
+        <div class="item4"></div>
+        <div class="item5">
+            <div>85(73)640-16-52</div>
+            <div>85(081)398-44-48</div>
+        </div>
+        <div class="item6">© 2001–2025 ООО «Futurely»</div>
+        <div class="item7"></div>
+
+        <div class="footer-address">
+            <p>10/1, улица Эль Мизан, Эс Сафух</p>
+            <p>Секонд, Джумейра, эмират Дубай</p>
+        </div>
+        <div id="map"></div>
+
+    </div>
+</footer>
+
+<script src="https://api-maps.yandex.ru/2.1/?apikey=ваш_ключ_API&lang=ru_RU" type="text/javascript"></script>
+<script>
+    // Инициализация карты после загрузки API
+    ymaps.ready(init);
+
+    function init() {
+        // Создание карты
+        var myMap = new ymaps.Map("map", {
+            center: [25.107576, 55.170779], // Координаты Дубая
+            zoom: 16
+        });
+
+        // Добавление меток
+        var officeMarker = new ymaps.Placemark([25.107576, 55.170779], {
+            hintContent: 'Основной офис',
+            balloonContent: '10/1, улица Эль Мизан, Эс Сафух'
+        });
+
+        // Добавление меток на карту
+        myMap.geoObjects.add(officeMarker);
+    }
+</script>
+</body>
+</html>
+
